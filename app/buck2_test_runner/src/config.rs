@@ -30,6 +30,11 @@ pub struct Config {
     /// Available as a workaround for when test features are available.
     #[clap(long, num_args=1.., allow_hyphen_values = true)]
     pub test_arg: Vec<String>,
+
+    /// Path to a SQLite database recording each test case's last status. When set,
+    /// cases that previously passed are skipped.
+    #[clap(long)]
+    pub result_db: Option<String>,
 }
 
 /// Uiltity that can be used to parse Env values from CLI arguments.

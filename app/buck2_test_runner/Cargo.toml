@@ -17,6 +17,10 @@ futures.workspace = true
 host_sharing.workspace = true
 parking_lot.workspace = true
 tokio.workspace = true
+sorted_vector_map.workspace = true
+rusqlite.workspace = true
+buck2_hash.workspace = true
+buck2_common.workspace = true
 
 [lints]
 workspace = true
