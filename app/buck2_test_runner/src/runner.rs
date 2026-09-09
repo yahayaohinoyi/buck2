@@ -111,6 +111,16 @@ struct ResultStore {
     table: KeyValueSqliteTable,
 }
 
+/// Canonical result-store key: parametrized python node IDs share the entry
+/// of their unparametrized base (`test_x[a]` and `test_x[b]` both map to
+/// `test_x`), so repeat runs of a parametrized test collapse to one row.
+fn result_key(case_name: &str) -> String {
+    match case_name.find('[') {
+        Some(idx) => case_name[..idx].to_owned(),
+        None => case_name.to_owned(),
+    }
+}
+
 impl ResultStore {
     fn open(path: &str) -> buck2_error::Result<Self> {
         let connection =
@@ -133,7 +143,7 @@ impl ResultStore {
 
     fn record(&self, case_name: &str, status: &str) -> buck2_error::Result<()> {
         self.table.insert_all(
-            [(case_name.to_owned(), status.to_owned())]
+            [(result_key(case_name), status.to_owned())]
                 .into_iter()
                 .collect(),
         )
