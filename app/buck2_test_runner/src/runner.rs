@@ -220,12 +220,12 @@ fn python_cases_from_listing(_stdout: &str) -> Vec<DiscoveredCase> {
     Vec::new()
 }
 
-/// Whether a case name marks a disabled gtest case: a `DISABLED_` prefix on
-/// the suite or the case component of `Suite.Case`.
+/// Whether a case name marks a disabled gtest case.
 fn is_disabled(case_name: &str) -> bool {
     case_name
         .split('.')
-        .any(|component| component.starts_with("DISABLED_"))
+        .next()
+        .is_some_and(|suite| suite.starts_with("DISABLED_"))
 }
 
 /// Decide whether a discovered case runs or is filtered out (with a reason).
